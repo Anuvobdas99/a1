@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=430, initial-scale=1.0, maximum-scale=1.0">
+<title>NexCity Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    width:430px;
+    height:932px;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0, 82, 204, 0.75), rgba(0, 153, 255, 0.75)),
+    url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade');
+    background-size:cover;
+    background-position:center;
+}
+
+.container{
+    width:90%;
+    padding:30px 20px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(25px);
+    border-radius:30px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+    color:white;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.logo{
+    text-align:center;
+    font-size:28px;
+    font-weight:600;
+    margin-bottom:25px;
+}
+
+.tabs{
+    display:flex;
+    margin-bottom:20px;
+    background:rgba(255,255,255,0.15);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.tabs button{
+    flex:1;
+    padding:10px;
+    border:none;
+    background:transparent;
+    color:white;
+    cursor:pointer;
+    font-weight:500;
+}
+
+.tabs button.active{
+    background:#ffffff;
+    color:#007bff;
+    border-radius:20px;
+}
+
+.input-box{
+    margin-bottom:18px;
+}
+
+.input-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    outline:none;
+    font-size:14px;
+}
+
+.main-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.main-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00c6ff;
+}
+
+.divider{
+    text-align:center;
+    margin:25px 0;
+    font-size:13px;
+    opacity:0.8;
+}
+
+.social-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    margin-bottom:12px;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+.google{
+    background:white;
+    color:black;
+}
+
+.facebook{
+    background:#1877f2;
+    color:white;
+}
+
+.extra{
+    text-align:center;
+    font-size:12px;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">🌆 NexCity</div>
+
+<div class="tabs">
+    <button class="active" onclick="showEmail()">Email</button>
+    <button onclick="showMobile()">Mobile</button>
+</div>
+
+<form id="emailLogin">
+    <div class="input-box">
+        <input type="email" placeholder="Email Address" required>
+    </div>
+    <div class="input-box">
+        <input type="password" placeholder="Password" required>
+    </div>
+    <button type="submit" class="main-btn">Login</button>
+</form>
+
+<form id="mobileLogin" style="display:none;">
+    <div class="input-box">
+        <input type="tel" placeholder="Mobile Number" required>
+    </div>
+    <button type="submit" class="main-btn">Send OTP</button>
+</form>
+
+<div class="divider">or continue with</div>
+
+<button class="social-btn google">Login with Google</button>
+<button class="social-btn facebook">Login with Facebook</button>
+
+<div class="extra">
+Don't have an account? Sign Up
+</div>
+
+</div>
+
+<script>
+function showEmail(){
+    document.getElementById("emailLogin").style.display="block";
+    document.getElementById("mobileLogin").style.display="none";
+    document.querySelectorAll(".tabs button")[0].classList.add("active");
+    document.querySelectorAll(".tabs button")[1].classList.remove("active");
+}
+
+function showMobile(){
+    document.getElementById("emailLogin").style.display="none";
+    document.getElementById("mobileLogin").style.display="block";
+    document.querySelectorAll(".tabs button")[1].classList.add("active");
+    document.querySelectorAll(".tabs button")[0].classList.remove("active");
+}
+
+document.getElementById("emailLogin").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Email Login Successful 🚀");
+});
+
+document.getElementById("mobileLogin").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("OTP Sent Successfully 📲");
+});
+</script>
+
+</body>
+</html>
